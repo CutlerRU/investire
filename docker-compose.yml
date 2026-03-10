@@ -1,0 +1,16 @@
+
+services:
+  db:
+    image: ankane/pgvector:latest
+    environment:
+      POSTGRES_USER: investire_user
+      POSTGRES_PASSWORD: investire_password
+      POSTGRES_DB: investire_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  pgdata:
